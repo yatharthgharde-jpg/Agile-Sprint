@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Issue Log - SprintGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-title">
+        <h1><i class="fab fa-github" style="color: var(--cyan);"></i> Live GitHub Issue Log</h1>
+        <p>Raw issue telemetry synced from <strong>{{ repo_name }}</strong></p>
+    </div>
+
+    <div class="header-actions">
+        <span class="badge {% if predicted_status == 'Success' %}badge-success{% elif predicted_status == 'At Risk' %}badge-warning{% else %}badge-danger{% endif %}">
+            Predicted: {{ predicted_status }}
+        </span>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-sm">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<div class="filter-bar">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="issueSearch" placeholder="Search issues by title or assignee...">
+    </div>
+    <div class="pill-tabs">
+        <button type="button" class="pill-tab active" data-state="all">All ({{ issues|length }})</button>
+        <button type="button" class="pill-tab" data-state="Open">Open</button>
+        <button type="button" class="pill-tab" data-state="Closed">Closed</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Issue #</th>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Assignee</th>
+                <th>Severity</th>
+                <th>Labels</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for issue in issues %}
+            <tr class="issue-row"
+                data-search="{{ (issue.title ~ ' ' ~ issue.assignee) | lower }}"
+                data-state="{{ issue.state }}">
+                <td style="font-family: monospace; color: var(--text-muted);">#{{ issue.id }}</td>
+                <td><strong>{{ issue.title }}</strong></td>
+                <td>
+                    {% if issue.state == 'Closed' %}
+                    <span class="badge badge-success"><i class="fas fa-check"></i> Completed</span>
+                    {% else %}
+                    <span class="badge badge-info"><i class="fas fa-circle-notch"></i> Open</span>
+                    {% endif %}
+                </td>
+                <td>{{ issue.assignee }}</td>
+                <td>
+                    {% if issue.severity == 'Normal' %}
+                    <span class="badge badge-success">Normal</span>
+                    {% elif issue.severity in ['Medium Bug', 'Low Bug', 'Blocked'] %}
+                    <span class="badge badge-warning">{{ issue.severity }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ issue.severity }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                        {% for label in issue.labels %}
+                        <span class="badge badge-info" style="font-size: 0.72rem;">{{ label }}</span>
+                        {% else %}
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">No labels</span>
+                        {% endfor %}
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                    No GitHub issues attached to this sprint. Sync a repository from the New Sprint page to populate this log.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let activeState = 'all';
+    const issueSearch = document.getElementById('issueSearch');
+    const rows = document.querySelectorAll('.issue-row');
+
+    function filterIssues() {
+        const q = (issueSearch?.value || '').toLowerCase().trim();
+        rows.forEach(row => {
+            const matchText = row.dataset.search.includes(q);
+            const matchState = activeState === 'all' || row.dataset.state === activeState;
+            row.style.display = (matchText && matchState) ? '' : 'none';
+        });
+    }
+
+    if (issueSearch) issueSearch.addEventListener('input', filterIssues);
+
+    document.querySelectorAll('.pill-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.pill-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeState = tab.dataset.state;
+            filterIssues();
+        });
+    });
+</script>
+{% endblock %}

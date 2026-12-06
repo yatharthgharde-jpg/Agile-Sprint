@@ -1,0 +1,64 @@
+{
+  "project_name": "Apache Mesos - Core Engine Refactor",
+  "project_description": "Historical Agile Sprint data mined from the open-source TAWOS Jira Dataset. This project tracks the implementation of the core resource allocation engine over 3 sequential sprints.",
+  "total_sprints": 3,
+  "sprints": [
+    {
+      "id": 1,
+      "sprint_name": "Sprint 1: Architecture Pattern Setup",
+      "planned_duration_days": 14,
+      "current_day": 14,
+      "total_stories": 15,
+      "completed_stories": 15,
+      "in_progress_stories": 0,
+      "todo_stories": 0,
+      "bugs": {
+        "high": 0,
+        "medium": 2,
+        "low": 1
+      },
+      "blocked_tasks": 0,
+      "team_size": 4,
+      "original_outcome": "Success",
+      "outcome_reason": "Clean architectural setup with minimal bug generation and 100% velocity completion."
+    },
+    {
+      "id": 2,
+      "sprint_name": "Sprint 2: Memory Allocation Logic",
+      "planned_duration_days": 14,
+      "current_day": 14,
+      "total_stories": 22,
+      "completed_stories": 12,
+      "in_progress_stories": 6,
+      "todo_stories": 4,
+      "bugs": {
+        "high": 5,
+        "medium": 8,
+        "low": 3
+      },
+      "blocked_tasks": 4,
+      "team_size": 4,
+      "original_outcome": "Failed",
+      "outcome_reason": "Significant technical debt encountered. High severity memory leak bugs halted new feature development and blocked 4 tasks."
+    },
+    {
+      "id": 3,
+      "sprint_name": "Sprint 3: API Integration & Testing",
+      "planned_duration_days": 14,
+      "current_day": 9,
+      "total_stories": 18,
+      "completed_stories": 7,
+      "in_progress_stories": 8,
+      "todo_stories": 3,
+      "bugs": {
+        "high": 1,
+        "medium": 3,
+        "low": 4
+      },
+      "blocked_tasks": 2,
+      "team_size": 4,
+      "original_outcome": "At Risk",
+      "outcome_reason": "Mid-sprint evaluation. Velocity is slightly behind schedule. 2 API endpoints are currently blocked pending external team review."
+    }
+  ]
+}

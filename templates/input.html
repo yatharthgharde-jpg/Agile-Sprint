@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block title %}New Sprint - SprintGuard AI{% endblock %}
+
+{% block content %}
+<div class="input-layout">
+    <div class="page-header" style="margin-bottom: 0;">
+        <div class="page-title">
+            <h1><i class="fas fa-rocket" style="color: var(--cyan);"></i> Sprint Telemetry Input</h1>
+            <p>Enter sprint metrics manually, load a scenario preset, or sync issues from GitHub.</p>
+        </div>
+        <div class="preset-bar">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('healthy')">
+                <i class="fas fa-check-circle" style="color: var(--success);"></i> Healthy Preset
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('risk')">
+                <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> At-Risk Preset
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyPreset('critical')">
+                <i class="fas fa-fire" style="color: var(--danger);"></i> Critical Preset
+            </button>
+        </div>
+    </div>
+
+    <!-- GitHub Live Sync Panel -->
+    <div class="form-section" style="border-color: rgba(56, 189, 248, 0.25);">
+        <div class="form-section-title">
+            <i class="fab fa-github"></i>
+            <span>Quick Sync from GitHub Repository</span>
+        </div>
+        {% if github_error %}
+        <div class="alert-error">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>{{ github_error }}</span>
+        </div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('github_data') }}" style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+            <div style="flex: 1; min-width: 240px;">
+                <input type="text" name="repo" value="{{ default_repo or 'yatharthgharde-jpg/sprint-data' }}" placeholder="owner/repo (e.g. apache/airflow)" required>
+            </div>
+            <button type="submit" class="btn btn-github">
+                <i class="fas fa-sync-alt"></i> Sync GitHub Issues
+            </button>
+        </form>
+    </div>
+
+    <!-- Manual Sprint Entry Form -->
+    <form method="POST" action="{{ url_for('input_data') }}" style="display: grid; gap: 1.25rem;" id="sprintForm">
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="fas fa-folder-open"></i>
+                <span>Project &amp; Sprint Identity</span>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label for="project_name">Project Name</label>
+                    <input type="text" id="project_name" name="project_name" placeholder="e.g. NovaPay Checkout" required>
+                </div>
+                <div class="field">
+                    <label for="sprint_name">Sprint Name</label>
+                    <input type="text" id="sprint_name" name="sprint_name" placeholder="e.g. Sprint 14 - Core API" required>
+                </div>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+                <label for="sprint_goal">Sprint Goal / Notes (Optional)</label>
+                <textarea id="sprint_goal" name="sprint_goal" rows="2" placeholder="Primary deliverable or milestone objective for this sprint..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Timeline &amp; Capacity</span>
+            </div>
+            <div class="grid-3">
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="duration">Sprint Duration (Days)</label>
+                    <input type="number" id="duration" name="duration" min="1" value="14" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="current_day">Current Day</label>
+                    <input type="number" id="current_day" name="current_day" min="1" value="7" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="team_size">Team Size (Members)</label>
+                    <input type="number" id="team_size" name="team_size" min="1" value="5" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem;">
+                <div class="form-section-title" style="margin-bottom: 0;">
+                    <i class="fas fa-tasks"></i>
+                    <span>Story &amp; Velocity Tracking</span>
+                </div>
+                <span id="storyBalanceBadge" class="badge badge-info">Balanced</span>
+            </div>
+
+            <div class="grid-3">
+                <div class="field">
+                    <label for="total_stories">Total User Stories</label>
+                    <input type="number" id="total_stories" name="total_stories" min="0" value="20" required>
+                </div>
+                <div class="field">
+                    <label for="story_points">Total Story Points</label>
+                    <input type="number" id="story_points" name="story_points" min="0" value="48" required>
+                </div>
+                <div class="field">
+                    <label for="blocked_tasks">Blocked Tasks</label>
+                    <input type="number" id="blocked_tasks" name="blocked_tasks" min="0" value="0" required>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="completed_stories">Completed Stories</label>
+                    <input type="number" id="completed_stories" name="completed_stories" min="0" value="10" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="in_progress">In Progress</label>
+                    <input type="number" id="in_progress" name="in_progress" min="0" value="5" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="todo">To-Do Remaining</label>
+                    <input type="number" id="todo" name="todo" min="0" value="5" required>
+                </div>
+            </div>
+
+            <div class="done-checkbox">
+                <label class="switch">
+                    <input type="checkbox" id="story_done" name="story_done" value="yes" onchange="toggleDone()">
+                    <span class="slider"></span>
+                </label>
+                <span style="font-size: 0.9rem; color: var(--text-secondary);">Mark all stories as completed (100% done)</span>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-section-title">
+                <i class="fas fa-bug"></i>
+                <span>Defect &amp; Bug Severity Breakdown</span>
+            </div>
+            <div class="grid-3">
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="high_bugs">High Severity Bugs</label>
+                    <input type="number" id="high_bugs" name="high_bugs" min="0" value="0" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="medium_bugs">Medium Severity Bugs</label>
+                    <input type="number" id="medium_bugs" name="medium_bugs" min="0" value="1" required>
+                </div>
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="low_bugs">Low Severity Bugs</label>
+                    <input type="number" id="low_bugs" name="low_bugs" min="0" value="1" required>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; flex-wrap: wrap;">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-chart-line"></i> Analyze Sprint Health
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const storyInputs = ['total_stories', 'completed_stories', 'in_progress', 'todo'];
+
+    function checkStoryBalance() {
+        const total = parseInt(document.getElementById('total_stories').value || 0);
+        const comp = parseInt(document.getElementById('completed_stories').value || 0);
+        const prog = parseInt(document.getElementById('in_progress').value || 0);
+        const todo = parseInt(document.getElementById('todo').value || 0);
+        const sum = comp + prog + todo;
+        const badge = document.getElementById('storyBalanceBadge');
+
+        if (sum === total) {
+            badge.className = 'badge badge-success';
+            badge.innerHTML = `<i class="fas fa-check"></i> Total matches (${sum}/${total})`;
+        } else {
+            badge.className = 'badge badge-warning';
+            badge.innerHTML = `<i class="fas fa-info-circle"></i> Sum is ${sum} vs Total ${total}`;
+        }
+    }
+
+    storyInputs.forEach(id => {
+        document.getElementById(id).addEventListener('input', checkStoryBalance);
+    });
+
+    function toggleDone() {
+        const isDone = document.getElementById('story_done').checked;
+        const total = document.getElementById('total_stories').value;
+        const completedInput = document.getElementById('completed_stories');
+        const inProgressInput = document.getElementById('in_progress');
+        const todoInput = document.getElementById('todo');
+
+        if (isDone) {
+            if (total) completedInput.value = total;
+            inProgressInput.value = 0;
+            todoInput.value = 0;
+            completedInput.readOnly = true;
+            inProgressInput.readOnly = true;
+            todoInput.readOnly = true;
+        } else {
+            completedInput.readOnly = false;
+            inProgressInput.readOnly = false;
+            todoInput.readOnly = false;
+        }
+        checkStoryBalance();
+    }
+
+    function applyPreset(type) {
+        const presets = {
+            healthy: {
+                project_name: 'CloudPulse Telemetry',
+                sprint_name: 'Sprint 18 - Stream Engine',
+                sprint_goal: 'Deliver real-time Kafka consumer scaling and zero-downtime alerts.',
+                duration: 14, current_day: 12, team_size: 6,
+                total_stories: 20, story_points: 54, blocked_tasks: 0,
+                completed_stories: 17, in_progress: 2, todo: 1,
+                high_bugs: 0, medium_bugs: 1, low_bugs: 1
+            },
+            risk: {
+                project_name: 'FinCore Billing',
+                sprint_name: 'Sprint 9 - Tax Automation',
+                sprint_goal: 'Integrate regional VAT rules and invoice PDF generator.',
+                duration: 14, current_day: 8, team_size: 4,
+                total_stories: 22, story_points: 32, blocked_tasks: 2,
+                completed_stories: 8, in_progress: 6, todo: 8,
+                high_bugs: 2, medium_bugs: 2, low_bugs: 1
+            },
+            critical: {
+                project_name: 'Legacy Auth Migration',
+                sprint_name: 'Sprint 4 - SSO Cutover',
+                sprint_goal: 'Migrate legacy OAuth tokens without disrupting active sessions.',
+                duration: 14, current_day: 6, team_size: 2,
+                total_stories: 24, story_points: 20, blocked_tasks: 4,
+                completed_stories: 4, in_progress: 6, todo: 14,
+                high_bugs: 4, medium_bugs: 3, low_bugs: 2
+            }
+        };
+        const p = presets[type];
+        if (!p) return;
+
+        document.getElementById('story_done').checked = false;
+        toggleDone();
+
+        Object.entries(p).forEach(([k, v]) => {
+            const el = document.getElementById(k);
+            if (el) el.value = v;
+        });
+        checkStoryBalance();
+    }
+
+    checkStoryBalance();
+</script>
+{% endblock %}

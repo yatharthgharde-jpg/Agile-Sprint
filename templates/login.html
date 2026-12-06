@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Sign In - SprintGuard AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-hero">
+        <div class="badge badge-info" style="margin-bottom: 1rem;">
+            <i class="fas fa-bolt"></i> Early Warning Intelligence
+        </div>
+        <h1>Predict Sprint Collapse <span class="gradient-text">Before It Happens</span></h1>
+        <p>Monitor real-time agile velocity, defect pressure, and blocker risk with an ML-backed command center and interactive What-If forecasting.</p>
+
+        <div class="feature-pills">
+            <div class="feature-pill">
+                <i class="fas fa-brain"></i>
+                <div>
+                    <strong>Hybrid ML + Rule Scoring</strong>
+                    <span>Combines RandomForest collapse detection with live velocity rules.</span>
+                </div>
+            </div>
+            <div class="feature-pill">
+                <i class="fas fa-sliders-h"></i>
+                <div>
+                    <strong>Interactive What-If Simulator</strong>
+                    <span>Test how resolving bugs or blockers changes sprint outcome in real time.</span>
+                </div>
+            </div>
+            <div class="feature-pill">
+                <i class="fab fa-github"></i>
+                <div>
+                    <strong>GitHub &amp; Apache Airflow Data</strong>
+                    <span>Sync live repository issues or benchmark against real historical milestones.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-card glass-card">
+        <div class="login-header">
+            <div class="brand-icon"><i class="fas fa-shield-alt"></i></div>
+            <h2>Welcome to SprintGuard</h2>
+            <p>Sign in to launch your sprint command center</p>
+        </div>
+
+        {% if error %}
+        <div class="alert-error">
+            <i class="fas fa-exclamation-circle"></i>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-user field-icon"></i>
+                    <input type="text" id="username" name="username" placeholder="e.g. scrum_lead" required autocomplete="off">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="input-icon-wrap">
+                    <i class="fas fa-lock field-icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <button type="button" class="toggle-pw" data-toggle-password="password" aria-label="Toggle password">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 0.5rem;">
+                <span>Launch Dashboard</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 1rem; text-align: center;">
+            <button type="button" onclick="fillDemoLogin()" class="btn btn-secondary btn-sm" style="width: 100%;">
+                <i class="fas fa-magic"></i> Fill Demo Credentials &amp; Sign In
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function fillDemoLogin() {
+        document.getElementById('username').value = 'scrum_lead';
+        document.getElementById('password').value = 'demo2026';
+        document.getElementById('loginForm').submit();
+    }
+</script>
+{% endblock %}

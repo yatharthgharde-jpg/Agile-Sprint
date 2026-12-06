@@ -1,0 +1,19 @@
+milestone,total_stories,completed,bugs,completion_rate,actual_result
+Airflow 2.11.3,2,0,2,0.0,Failed
+Airflow 3.1.9,1,0,1,0.0,Failed
+Airflow 3.2.0,3,1,2,0.3333333333333333,Failed
+Airflow Helm Chart 2.0.0,4,3,0,0.75,Failed
+Airflow Sprint 1,7,2,5,0.2857142857142857,Failed
+Airflow Sprint 10,2,0,2,0.0,Failed
+Airflow Sprint 11,2,1,1,0.5,Failed
+Airflow Sprint 12,9,1,7,0.1111111111111111,Failed
+Airflow Sprint 13,2,2,1,1.0,Success
+Airflow Sprint 14,3,1,3,0.3333333333333333,Failed
+Airflow Sprint 2,6,2,3,0.3333333333333333,Failed
+Airflow Sprint 3,6,1,5,0.16666666666666666,Failed
+Airflow Sprint 4,6,1,2,0.16666666666666666,Failed
+Airflow Sprint 5,7,3,5,0.42857142857142855,Failed
+Airflow Sprint 6,2,0,2,0.0,Failed
+Airflow Sprint 7,6,3,5,0.5,Failed
+Airflow Sprint 8,6,4,3,0.6666666666666666,Failed
+Airflow Sprint 9,5,4,4,0.8,Success

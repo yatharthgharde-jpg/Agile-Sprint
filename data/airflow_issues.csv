@@ -1,0 +1,80 @@
+title,milestone,bug,completed
+Get dagStats endpoint is giving internal server error,Airflow Sprint 14,1,0
+amazon provider: deferrable AWS hook in triggerer can lose connection when TriggerCommsDecoder.send() hits cross-loop RuntimeError,Airflow Sprint 6,1,0
+Webserver timeout randomly,Airflow Sprint 3,1,0
+Airflow 3 grid view task group expand hitbox too small,Airflow Sprint 3,0,0
+KafkaMessageQueueTrigger resulting AssetEvent diverges from  _consumer_offsets,Airflow Sprint 1,0,0
+SDK conf does not resolve provider metadata config defaults (has_option returns False),Airflow 3.2.0,1,0
+"Status of testing Providers that were prepared on March 25, 2026",Airflow Sprint 11,0,0
+Add option for default `log_source` setting in task logs web UI,Airflow Sprint 12,0,0
+Allow defining ttlSecondsAfterFinished in databaseCleanup cleanup job through helm chart installation,Airflow Sprint 4,0,0
+"AirflowException ""AppBuilder is not initialized"" on startup with FAB provider 3.5.0",Airflow Sprint 1,1,0
+Dagun Gantt view is still displayed even when the selected time range falls outside the window,Airflow Sprint 8,1,0
+Remove Starlette upper bound on 1.0.0,Airflow 3.2.0,1,0
+Include key names for various secretName options in the documentation,Airflow Sprint 1,1,0
+ELK issue,Airflow Sprint 12,1,0
+Cleartext Credential stored locally in Airflow DAG Bundles Git Configuration,Airflow Sprint 12,1,0
+GlueJobOperator in deffered mode does not return error message,Airflow Sprint 5,1,0
+Add SequenceMapper,Airflow 3.2.0,0,1
+airflowctl: dagrun list --limit=N returns more results than limit number,Airflow Sprint 14,1,0
+Support elasticsearch 9,Airflow Sprint 8,0,1
+Variable.check_for_write_conflict exits early due to return inside loop,Airflow Sprint 12,1,0
+AirbyteTriggerSyncOperator does not enforce execution_timeout semantics in Deferrable mode,Airflow Sprint 7,1,0
+Deprecate and Clean Airflow Webserver Configurations,Airflow Helm Chart 2.0.0,0,1
+Move Airflow Chart Parameters to Kustomize,Airflow Helm Chart 2.0.0,0,1
+Deprecate and Clean Webserver Configurations,Airflow Helm Chart 2.0.0,0,1
+Deprecate and Clean Common Webserver Configurations,Airflow Sprint 5,0,1
+Move Common Chart Parameters to Kustomize,Airflow Sprint 9,0,1
+Chart: Helm Refurbish,Airflow Helm Chart 2.0.0,0,0
+[helm chart] Go Template Error: Cannot Compare Slice to nil using eq,Airflow Sprint 7,1,0
+Mocking Connections in Best Practices does not use the task sdk,Airflow Sprint 13,1,1
+"[3.1.8] TypeError super(type, obj) on /users/list and /roles/list in Flask AppBuilder UI",Airflow Sprint 9,1,1
+API server OOM / 500s: grid ti_summaries and grid/runs load unbounded task instances for heavily mapped DAG runs,Airflow Sprint 12,1,0
+UI issue: Cleared dagrun/tasks status not immediately reflected in task status view,Airflow Sprint 3,1,1
+E2E: Improve Playwright test patterns in specs/xcoms.spec.ts,Airflow Sprint 12,0,0
+E2E: Improve Playwright test patterns in specs/variable.spec.ts,Airflow Sprint 1,0,0
+E2E: Improve Playwright test patterns in specs/task-logs.spec.ts,Airflow Sprint 2,0,1
+E2E: Improve Playwright test patterns in specs/task-instances.spec.ts,Airflow Sprint 8,0,1
+Airflow 3.1.8 UI Crash: RangeError: Invalid time value in Grid View for Uncompleted Tasks,Airflow Sprint 2,1,0
+XCom S3 Backend not working anymore ?,Airflow Sprint 5,1,1
+The problem of executing DAG's and getting logs after migration to 3.1.8,Airflow Sprint 5,1,0
+Resource quota aware kubernetes pod operator,Airflow Sprint 4,0,0
+Control buttons and headers disappear when logs are longer than browser window,Airflow 2.11.3,1,0
+Upsert and update operations on SalesforceBulkOperator fail silently,Airflow Sprint 1,1,0
+Triggerer deadline callbacks cannot resolve metastore connections (async path excludes MetastoreBackend),Airflow Sprint 3,1,0
+/dags/{dag_id}/tasks improper null handling for order_by,Airflow Sprint 10,1,0
+[Airflow 3.x] Scheduler Crash: StaleDataError in verify_integrity during high-frequency DAG runs (~5k runs/8hrs),Airflow 3.1.9,1,0
+Add batching controls to `MessageQueueTrigger`,Airflow Sprint 7,0,0
+Secrets from Airflow configuration are not masked in task logs,Airflow Sprint 10,1,0
+"Bug: GoogleBaseAsyncHook.get_sync_hook() causes SUPERVISOR_COMMS lock contention in triggerer, leading to stuck deferred tasks",Airflow Sprint 2,1,0
+"Breeze mis-generates ""cross provider dependency"" docs",Airflow Sprint 9,1,0
+RedisTaskHandler Example,Airflow Sprint 7,1,1
+Dag params / drop-down is no longer searchable,Airflow Sprint 7,1,1
+Migration 0108 runs slow with large data in TI and Dag_run table,Airflow Sprint 9,1,1
+docker compose load example dags error when timezone is not utc,Airflow Sprint 4,1,0
+init_log_folder raises PermissionError when base_log_folder is on a mounted filesystem,Airflow Sprint 3,1,0
+Status of testing of Apache Airflow Helm Chart 1.20.0rc2,Airflow Sprint 13,0,1
+[Deadline Alerts] Dedupe Callbacks,Airflow Sprint 8,0,0
+UI - Clear/Mark Success/Fail multiple Task Instances from multi-select,Airflow Sprint 2,0,0
+UI - Clear/Mark Success/Fail multiple Dag runs from multi-select,Airflow Sprint 5,0,0
+[Deadline Alerts] Implement a multiplier to the Average Runtime reference,Airflow Sprint 2,0,0
+[Deadline Alerts] Request: Allow using a Variable for the Interval,Airflow Sprint 4,0,0
+"migration check fails when on ""helm install"" without airflow.providers.fab.auth_manager.models.db.FABDBManager",Airflow Sprint 1,1,1
+Adjusting Down Pool Size in UI,Airflow Sprint 7,1,1
+GKEJobTrigger can improperly wait for XCom on a Job that has a failed pod and retried,Airflow Sprint 6,1,0
+Race Condition in FAB Provider,Airflow Sprint 2,1,1
+Command airflow users reset-password dont work anymore in version 2.11.2,Airflow 2.11.3,1,0
+airflow tasks render CLI command error: sqlalchemy.orm.exc.DetachedInstanceError: Parent instance is not bound to a Session,Airflow Sprint 12,1,1
+SparkKubernetesOperator does not delete SparkApplication if it remains in SUBMITTED longer than startup_timeout_seconds,Airflow Sprint 1,1,1
+Dagrun type should be asset_materialization while materialising an asset via UI,Airflow Sprint 5,1,1
+Error while clearing a task via CLI - AttributeError: 'DAG' object has no attribute 'clear',Airflow Sprint 4,0,1
+PowerBIDatasetRefreshOperator does not work when wait_for_completion = False,Airflow Sprint 4,1,0
+Dagrun type should be uniform while materialising an asset via UI and CLI,Airflow Sprint 8,1,1
+No option to provide partition key while materialising an asset,Airflow Sprint 12,1,0
+"Duplicate Left Navigation Menu on ""Airflow"" Icon click.",Airflow Sprint 8,1,1
+[BUG] POST /auth/token returns 500 - HookMetaService.MockOptional is not callable when FAB initializes AppBuilder,Airflow Sprint 14,1,1
+Deactivating an active DAG has no deactivation indicator in UI,Airflow Sprint 5,1,0
+"0101 Migration upgrade fails on MySQL with ""Out of sort memory""",Airflow Sprint 11,1,1
+"Task unexpectedly goes to up_for_retry with ""Server indicated the task shouldn't be running anymore"" and ""Task killed!"" errors",Airflow Sprint 12,1,0
+Bug: DatabricksExecutionTrigger raises RuntimeError: AsyncToSync in the same thread as an async event loop in Airflow 3,Airflow Sprint 3,1,0
+Exception details are missing in Airflow task logs tab when using Elasticsearch to store logs,Airflow Sprint 9,1,1
